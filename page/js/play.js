@@ -2,7 +2,7 @@ import { Chess } from "../chess.js";
 import { timeOf } from "../clock.js";
 import { drawn, make, openBoard, pieceImage } from "./board.js";
 import { LEVELS, choose, openEngine, positionOf, share } from "./engine.js";
-import { riseIn, wake } from "./motion.js";
+import { riseIn } from "./motion.js";
 import { NAMES, SIDES, clockText, evalText, joined, lineOf, moveSaid, other, resultOf } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -452,6 +452,5 @@ const seen = new IntersectionObserver(([x]) => {
   opening.filter((m) => m.playState === "paused").forEach((m) => m.play());
 }, { threshold: 0.2 });
 seen.observe($("board"));
-wake();
 drawScale();
 measure();
