@@ -285,7 +285,7 @@ h1 {
 
 .sq.to[data-piece]:not([data-piece=""])::after { width: 86%; height: 86%; background: none; border: 5px solid var(--petal); }
 
-.piece { position: relative; width: 88%; height: 88%; transition: translate 0.2s; stroke: var(--char); stroke-width: 2.6; stroke-linejoin: round; }
+.piece { position: relative; width: 75%; height: 75%; transition: translate 0.2s; stroke: var(--char); stroke-width: 2.6; stroke-linejoin: round; }
 
 .piece.w { fill: var(--spot); color: var(--sap); }
 
