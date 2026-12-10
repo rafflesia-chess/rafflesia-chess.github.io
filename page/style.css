@@ -30,6 +30,7 @@
   --spot: #f3ead0;
   --pale: #e4e7d8;
   --sap: #b3b5a6;
+  --husk: #d4c39b;
   --char: #0b0b0a;
   --soot: #2b2823;
   --display: "Charis", Georgia, serif;
@@ -287,7 +288,7 @@ h1 {
 
 .piece { position: relative; width: 82%; height: 82%; transition: translate 0.2s; stroke: var(--char); stroke-width: 2.6; stroke-linejoin: round; }
 
-.piece.w { fill: var(--spot); color: var(--sap); }
+.piece.w { fill: var(--spot); color: var(--husk); }
 
 .piece.b { fill: var(--soot); color: var(--char); }
 
