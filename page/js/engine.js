@@ -1,11 +1,9 @@
 export const LEVELS = [
-  { name: "Beginner", elo: 600, depth: 1, heat: 100 },
-  { name: "Easy", elo: 950, depth: 1, heat: 65 },
-  { name: "Medium", elo: 1250, depth: 2, heat: 45 },
-  { name: "Hard", elo: 1600, depth: 3, heat: 20 },
-  { name: "Very hard", elo: 2200, depth: 5 },
-  { name: "Full strength", elo: 2890, ms: 1500 },
-  { name: "Neural network", ms: 1500, net: true },
+  { name: "Easy", elo: 950, depth: 1, heat: 75 },
+  { name: "Medium", elo: 1250, depth: 2, heat: 52 },
+  { name: "Hard", elo: 1650, depth: 3, heat: 30 },
+  { name: "Very hard", elo: 2250, depth: 4 },
+  { name: "Full strength", elo: 3000, ms: 1500 },
 ];
 const OPENING = { plies: 8, depth: 5, heat: 15, among: 4 }, WIN = 2000;
 

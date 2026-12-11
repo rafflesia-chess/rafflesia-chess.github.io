@@ -6,16 +6,15 @@ import { riseIn } from "./motion.js";
 import { NAMES, SIDES, clockText, evalText, joined, lineOf, moveSaid, other, resultOf } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
-const FILE = "rafflesia.js", NET = "rafflesia-net.js", PAUSE = 500, REVIEW = 150, DEEP = 1000, LINE = 6, WIDE = 100, HIGH = 40;
+const FILE = "rafflesia.js", PAUSE = 500, REVIEW = 150, DEEP = 1000, LINE = 6, WIDE = 100, HIGH = 40;
 const CONTROLS = ["", "3+2", "5+3", "10+5"];
 const MARKS = [{ name: "blunder", sign: "??", least: 15 }, { name: "mistake", sign: "?", least: 10 }, { name: "inaccuracy", sign: "?!", least: 5 }];
 const WARN = [60000, 30000, 10000], HIDDEN = ["undo", "resign", "engine", "leave", "copy"];
-const engine = openEngine(FILE), strong = openEngine(NET);
-const halt = () => { engine.stop(); strong.stop(); };
+const engine = openEngine(FILE);
 const BOARD = "rafflesia-board", view = { flip: false, engine: true, purple: (() => { try { return localStorage.getItem(BOARD) === "purple"; } catch { return false; } })() };
 const ROWS = [$("top"), $("bottom")], card = $("over");
 const button = (name) => document.querySelector(`[data-do="${name}"]`);
-let bestSaid = "", game = { c: new Chess(), you: "w", level: LEVELS[1], at: 0, from: "", evals: [], off: true };
+let bestSaid = "", game = { c: new Chess(), you: "w", level: LEVELS[0], at: 0, from: "", evals: [], off: true };
 
 function say(text) {
   $("said").textContent = "";
@@ -223,7 +222,7 @@ function play(move) {
 async function reply(wait = 0) {
   const now = game, current = ticket(), k = now.clock, side = now.c.turn(), from = performance.now();
   try {
-    const move = await choose((now.level.net ? strong : engine).ask, now.c, now.level, k && now.level.ms && timeOf(k.left(side), k.more));
+    const move = await choose(engine.ask, now.c, now.level, k && now.level.ms && timeOf(k.left(side), k.more));
     if (!current()) return;
     const pause = Math.max(wait, k ? (now.level.ms ? 0 : Math.min(PAUSE, k.left(side) / 20)) : PAUSE);
     await new Promise((done) => setTimeout(done, pause - (performance.now() - from)));
@@ -326,7 +325,7 @@ function press(at) {
 }
 
 function start() {
-  halt();
+  engine.stop();
   card.close();
   const wish = Object.fromEntries(new FormData($("setup")));
   const you = wish.colour === "r" ? (Math.random() < 0.5 ? "w" : "b") : wish.colour;
@@ -339,7 +338,7 @@ function start() {
 }
 
 function undo() {
-  halt();
+  engine.stop();
   Object.assign(game, { turn: null, evals: [], failed: false, from: "" });
   if (game.resigned) game.resigned = false;
   else do game.c.undo(); while (game.c.turn() !== game.you);
@@ -350,7 +349,7 @@ function undo() {
 }
 
 function resign() {
-  halt();
+  engine.stop();
   Object.assign(game, { resigned: true, from: "", at: played().length });
   endGame();
 }
@@ -372,7 +371,7 @@ function tick() {
   if (!side) return;
   drawClocks();
   if (k.left(side) <= 0) {
-    halt();
+    engine.stop();
     Object.assign(game, { flag: side, turn: null, from: "", at: played().length, line: null });
     endGame();
     return;
@@ -429,7 +428,7 @@ async function measure() {
 
 const board = openBoard($("board"), $("ranks"), $("files"), press);
 choices("colour", "colour", [["w", "White"], ["b", "Black"], ["r", "Random"]], "w");
-choices("level", "level", LEVELS.map((l, i) => [String(i), l.name]), "1");
+choices("level", "level", LEVELS.map((l, i) => [String(i), l.name]), "0");
 choices("clock", "clock", CONTROLS.map((c) => [c, c || "None"]), "");
 ["q", "r", "b", "n"].forEach((type) => {
   $("choices").append(make("button", { value: type }));
