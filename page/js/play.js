@@ -1,6 +1,6 @@
 import { Chess } from "../chess.js";
 import { timeOf } from "../clock.js";
-import { drawn, make, openBoard, pieceImage } from "./board.js";
+import { drawArrow, drawn, make, markMove, openBoard, pieceImage } from "./board.js";
 import { LEVELS, choose, openEngine, positionOf, share } from "./engine.js";
 import { riseIn } from "./motion.js";
 import { NAMES, SIDES, clockText, evalText, joined, lineOf, moveSaid, other, resultOf } from "./words.js";
@@ -12,7 +12,7 @@ const MARKS = [{ name: "blunder", sign: "??", least: 15 }, { name: "mistake", si
 const WARN = [60000, 30000, 10000], HIDDEN = ["undo", "resign", "engine", "leave", "copy"];
 const engine = openEngine(FILE), strong = openEngine(NET);
 const halt = () => { engine.stop(); strong.stop(); };
-const view = { flip: false, engine: true };
+const BOARD = "rafflesia-board", view = { flip: false, engine: true, purple: (() => { try { return localStorage.getItem(BOARD) === "purple"; } catch { return false; } })() };
 const ROWS = [$("top"), $("bottom")], card = $("over");
 const button = (name) => document.querySelector(`[data-do="${name}"]`);
 let bestSaid = "", game = { c: new Chess(), you: "w", level: LEVELS[1], at: 0, from: "", evals: [], off: true };
@@ -143,9 +143,12 @@ function update() {
   if (game.clock) drawClocks();
   drawMoves(played());
   drawReview();
+  const field = $("board").parentElement, ev = judged() && now.evals[at], mark = !game.line && game.at ? markOf(played(), game.at, game.evals) : null;
+  drawArrow(field, ev?.line?.[0], flipped());
+  markMove(field, mark && last.to, mark, flipped());
   $("line").textContent = game.line ? `Your moves: ${lineOf(moves.slice(first), first)}` : status();
   const can = { start: at > first, back: at > first, next: at < moves.length, end: at < moves.length, flip: true, copy: done, leave: !!game.line,
-    undo: !game.clock && !game.line && !game.off && (game.resigned || moves.some((m) => m.color === game.you)), resign: playing(), engine: done };
+    undo: !game.clock && !game.line && !game.off && (game.resigned || moves.some((m) => m.color === game.you)), resign: playing(), engine: done, board: true };
   for (const b of document.querySelectorAll("[data-do]")) {
     const name = b.dataset.do, gone = HIDDEN.includes(name) && !can[name];
     if (gone && b === document.activeElement) $("board").querySelector('[tabindex="0"]').focus({ preventScroll: true });
@@ -154,6 +157,8 @@ function update() {
   }
   button("flip").setAttribute("aria-pressed", String(view.flip));
   button("engine").setAttribute("aria-pressed", String(view.engine));
+  button("board").setAttribute("aria-pressed", String(view.purple));
+  document.documentElement.dataset.board = view.purple ? "purple" : "green";
 }
 
 const verdict = () => (judged() && trail().evals[trail().at] ? [$("value").textContent, bestSaid] : []);
@@ -381,6 +386,11 @@ const acts = {
   undo, resign, copy: copyMoves,
   flip: () => { view.flip = !view.flip; update(); say(view.flip ? "The board is turned." : "The board is turned back."); },
   engine: () => { view.engine = !view.engine; update(); say(joined(". ", [view.engine ? "Engine on" : "Engine off", ...verdict()])); },
+  board: () => {
+    view.purple = !view.purple;
+    try { localStorage.setItem(BOARD, view.purple ? "purple" : "green"); } catch {}
+    update(); say(view.purple ? "Purple board." : "Green board.");
+  },
   leave: () => show(game.at, "Back to the game"),
 };
 const KEYS = { ArrowLeft: "back", ArrowRight: "next", Home: "start", End: "end", Escape: "leave" };

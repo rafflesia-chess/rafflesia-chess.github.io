@@ -223,7 +223,17 @@ h1 {
   grid-template-columns: minmax(0, 1fr) var(--rail);
 }
 
-.ranks, .files, .board { grid-area: 1 / 1; }
+.ranks, .files, .board, .field > svg { grid-area: 1 / 1; }
+
+.field > svg { z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+
+.field > .move-mark { z-index: 3; }
+
+.arrow { fill: var(--board-arrow); fill-opacity: var(--board-arrow-alpha); }
+
+.move-mark rect { fill: var(--mark); stroke: var(--mark-ink); stroke-width: calc(var(--mark-ring) * 1px); }
+
+.move-mark text { fill: var(--mark-ink); font: 800 calc(var(--mark-size) * 1px) var(--sans); text-anchor: middle; }
 
 .ranks, .files {
   z-index: 1;
@@ -238,7 +248,7 @@ h1 {
 
 .files { grid-template-columns: repeat(8, 1fr); align-items: end; justify-items: end; }
 
-.ranks span:nth-child(odd), .files span:nth-child(even) { color: var(--moss); }
+.ranks span:nth-child(odd), .files span:nth-child(even) { color: var(--char); }
 
 .ranks span:nth-child(even), .files span:nth-child(odd) { color: var(--pale); }
 
@@ -262,9 +272,9 @@ h1 {
   cursor: default;
 }
 
-.sq.light { background: var(--pale); }
+.sq.light { background: var(--board-light); }
 
-.sq.dark { background: var(--moss); }
+.sq.dark { background: var(--board-dark); }
 
 .sq.to { cursor: pointer; }
 
@@ -276,7 +286,7 @@ h1 {
 
 .sq.aim, .sq:focus-visible { z-index: 2; outline: 3px solid var(--pollen); outline-offset: -3px; }
 
-.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--pollen); opacity: 0.38; }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--board-last); opacity: var(--board-last-alpha); }
 
 .sq.from::before { content: ""; position: absolute; inset: 0; background: var(--pollen); opacity: 0.7; }
 
@@ -381,9 +391,11 @@ fieldset label:has(:focus-visible) { outline: 3px solid var(--pollen); outline-o
 
 .moves li button[aria-current] { background: var(--spot); color: var(--forest); }
 
-.inaccuracy { --mark: var(--pollen); }
+.inaccuracy { --mark: var(--mark-inaccuracy); }
 
-:is(.mistake, .blunder) { --mark: var(--bloom); }
+.mistake { --mark: var(--mark-mistake); }
+
+.blunder { --mark: var(--mark-blunder); }
 
 .moves :is(.inaccuracy, .mistake, .blunder) { color: var(--mark); }
 
@@ -442,7 +454,9 @@ fieldset label:has(:focus-visible) { outline: 3px solid var(--pollen); outline-o
 
 .ways li { display: grid; grid-template-columns: 3.4rem 1fr; align-items: center; gap: 12px; }
 
-.sign { display: flex; justify-content: center; gap: 4px; font-weight: 700; color: var(--bloom); }
+.sign { display: flex; justify-content: center; gap: 4px; font-weight: 700; }
+
+.badge { padding: 0 6px; border: 2px solid var(--mark-ink); border-radius: 5px; background: var(--mark); color: var(--mark-ink); font-weight: 800; }
 
 .sign .piece { width: 2.2rem; height: 2.2rem; }
 

@@ -8,6 +8,7 @@
 <meta name="description" content="Play chess against Rafflesia, a small chess engine in one JavaScript file without dependencies, and read how it works.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/charis-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/play.js"></script>
 </head>
@@ -46,7 +47,7 @@
               <p id="occasion"></p>
               <ul class="ways" id="ways">
                 <li><span class="sign" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>The arrow keys step through the game.</li>
-                <li><span class="sign" aria-hidden="true">??</span>With the Engine on, the moves that lost the most are marked.</li>
+                <li><span class="sign" aria-hidden="true"><span class="badge blunder">??</span></span>With the Engine on, the moves that lost the most are marked.</li>
                 <li><span class="sign" aria-hidden="true"><svg class="piece w" viewBox="0 0 100 100"><use href="pieces.svg#n"/></svg></span>Try another move on the board, and Rafflesia answers it.</li>
               </ul>
               <div class="ends">
@@ -66,6 +67,7 @@
           <button type="button" data-do="undo">Take back</button>
           <button type="button" data-do="flip" aria-pressed="false">Turn the board</button>
           <button type="button" data-do="resign">Resign</button>
+          <button type="button" data-do="board" aria-pressed="false" title="Purple squares in place of green">Purple board</button>
           <button type="button" data-do="engine" aria-pressed="true" title="Show the evaluation, the mistakes and the best move. While it is on, Rafflesia answers the moves you try.">Engine</button>
           <button type="button" data-do="leave" title="Back to the game (Escape)">Back to the game</button>
           <button type="button" data-do="copy">Copy the moves (PGN)</button>

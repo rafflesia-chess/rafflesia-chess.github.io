@@ -19,6 +19,36 @@ export function pieceImage(type, color) {
 }
 
 export const make = (tag, props) => Object.assign(document.createElement(tag), props);
+const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim().split(/\s+/).map(Number);
+const one = (name) => token(name)[0];
+
+function centreOf(at, flip) {
+  const i = SQUARES.indexOf(at), p = [i % 8 + 0.5, Math.floor(i / 8) + 0.5];
+  return flip ? p.map((v) => 8 - v) : p;
+}
+
+function layer(field, cls, attributes) {
+  field.querySelector(`:scope > .${cls}`)?.remove();
+  return attributes && drawn("svg", { class: cls, viewBox: "0 0 8 8", ...attributes }, field);
+}
+
+export function drawArrow(field, move, flip) {
+  const svg = layer(field, "arrow", move && { "aria-hidden": "true" });
+  if (!svg) return;
+  const [x1, y1] = centreOf(move.slice(0, 2), flip), [x2, y2] = centreOf(move.slice(2, 4), flip), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+  const tip = one("board-arrow-tip"), neck = tip + one("board-arrow-head-length"), shaft = one("board-arrow-shaft") / 2, head = one("board-arrow-head") / 2;
+  const point = (back, w) => `${x2 - ux * back + uy * w},${y2 - uy * back - ux * w}`;
+  drawn("polygon", { points: [point(d, shaft), point(neck, shaft), point(neck, head), point(tip, 0), point(neck, -head), point(neck, -shaft), point(d, -shaft)].join(" ") }, svg);
+}
+
+export function markMove(field, at, mark, flip) {
+  const svg = layer(field, "move-mark", mark && { class: `move-mark ${mark.name}`, role: "img", "aria-label": `${mark.name} on ${at}` });
+  if (!svg) return;
+  const [x, y] = centreOf(at, flip), w = one("mark-width"), h = one("mark-height"), ring = one("mark-ring"), size = one("mark-size");
+  const cx = Math.min(x + one("mark-shift"), 8 - w / 2 - ring), cy = Math.max(y - one("mark-shift"), h / 2 + ring), shift = token(`mark-${mark.name}-at`);
+  drawn("rect", { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: one("mark-radius") }, svg);
+  [...mark.sign].forEach((glyph, i) => { drawn("text", { x: cx + shift[i] / 100 * size, y: cy + one("mark-baseline") * size }, svg).textContent = glyph; });
+}
 const settle = (box) => box.getAnimations({ subtree: true }).forEach((a) => a.finish());
 const margin = (box, names) => box.replaceChildren(...names.map((name) => make("span", { textContent: name })));
 
