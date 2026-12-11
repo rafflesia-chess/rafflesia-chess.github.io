@@ -5,6 +5,7 @@ export const LEVELS = [
   { name: "Hard", elo: 1600, depth: 3, heat: 20 },
   { name: "Very hard", elo: 2200, depth: 5 },
   { name: "Full strength", elo: 2890, ms: 1500 },
+  { name: "Neural network", ms: 1500, net: true },
 ];
 const OPENING = { plies: 8, depth: 5, heat: 15, among: 4 }, WIN = 2000;
 

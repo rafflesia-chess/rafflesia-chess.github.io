@@ -30,7 +30,7 @@
     <div class="game">
       <div class="intro">
         <h1 id="title">rafflesia</h1>
-        <p class="lead">A chess engine in one JavaScript file of <span data-fact="size">about 29 KB</span>, without dependencies, opening book or neural network. Play it here, in your browser.</p>
+        <p class="lead">A chess engine in one JavaScript file of <span data-fact="size">about 31 KB</span>, without dependencies, opening book or neural network. Play it here, in your browser.</p>
       </div>
       <div class="stage">
         <div class="who" id="top"></div>
@@ -106,14 +106,14 @@
     <h2 id="engine-title">The engine</h2>
     <div class="columns">
       <div class="prose">
-        <p>Rafflesia tries to play as well as it can in as few kilobytes as possible. The whole engine is one file. It runs in a browser as a web worker, in Node, and in any chess program that speaks UCI.</p>
+        <p>Rafflesia tries to play as well as it can in as few kilobytes as possible. The whole engine is one file. It runs in a browser as a web worker, in Node, and in any chess program that speaks UCI. A second file of 161 KB, <a href="https://github.com/rafflesia-chess/rafflesia/releases/latest/download/rafflesia-net.js"><code>rafflesia-net.js</code></a>, is the same engine with a neural network in place of its judgement of positions; it plays the level Neural network.</p>
         <p>The board has 128 squares, and positions are hashed with Zobrist keys. The search is an alpha-beta search that deepens step by step, with a transposition table, null moves, late move reductions, futility pruning, extensions for checks and singular moves, and a search of captures at the end. It stops early when most of the work went into one move, since more time would rarely change it.</p>
         <p>The evaluation has a value for every piece on every square, and terms for mobility, pawn structure, passed pawns, rooks on open files, the bishop pair and the safety of the king. It knows nothing of endgame tables yet, and it uses one processor core.</p>
       </div>
       <aside class="label" aria-labelledby="label-title">
         <h3 id="label-title">Rafflesia <span data-fact="version">0.5.0</span></h3>
         <dl>
-          <dt>Size</dt><dd data-fact="size">about 29 KB</dd>
+          <dt>Size</dt><dd data-fact="size">about 31 KB</dd>
           <dt>With gzip</dt><dd data-fact="packed">about 11 KB</dd>
           <dt>Strength</dt><dd>about 2890 on Stockfish's scale</dd>
           <dt>Language</dt><dd>JavaScript</dd>
@@ -140,9 +140,10 @@
     </table>
     <div class="prose">
       <p>Together these point to about 2890 on Stockfish's own scale. Against four engines of the CCRL blitz list, with 60 seconds a game and half a second more a move, it scored between 28 and 40 %, which points to about 2850 on that list. Neither figure is an official rating, and neither can be compared with the ratings of human players.</p>
+      <p>The version with a neural network learned from 258 million positions that Stockfish evaluated for Lichess. Against version 0.5.2 without it, at 0.4 seconds a move, it won 289 games, drew 52 and lost 59, 228 Elo more. Against Avalanche 1.2.0 of the CCRL blitz list it won 133, drew 71 and lost 36, which points to about 3165 on that list.</p>
     </div>
     <figure class="scale">
-      <figcaption>The levels of the game above, on Stockfish's scale. The weaker ones look only one to five half moves ahead and sometimes pick a move that is not the best.</figcaption>
+      <figcaption>The levels of the game above, on Stockfish's scale. The weaker ones look only one to five half moves ahead and sometimes pick a move that is not the best. The level Neural network has not been measured on this scale yet.</figcaption>
       <ol id="scale"></ol>
     </figure>
   </section>
